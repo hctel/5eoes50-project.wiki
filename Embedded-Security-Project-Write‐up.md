@@ -1,5 +1,7 @@
 During our Embedded Security course, we had to complete a black box attack on an Arduino Uno, later described as the "Vault". You can find details about the project briefing [here](https://github.com/parastuffs/Embedded-Security/wiki).
 
+The goal is to acquire a salt+hash and to decode its associated secret.
+
 # Target behaviour analysis
 The first obvious thing to do was to check the serial monitor (pins 0 and 1). By opening a serial monitor on a computer on the [most used standard baud rates](https://lucidar.me/en/serialib/most-used-baud-rates-table/) to figure out the actual target baud rate.
 
