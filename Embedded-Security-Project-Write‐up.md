@@ -93,3 +93,11 @@ pin 10
 Enter password:
 ```
 Local echo was turned on to keep track of the attempts. We get nothing when transmitting to pin 12 but it seems to answer properly when we talk to the arduino through pin 10!
+
+We also noticed the integrated LED blinks between when we press enter and get the Access Denied feedback. 
+
+# Attack vector choice
+Given what was figured out in the previous step, it would make sense to try a timing attack, and if it reveals to be not successful, a power analysis.
+
+This leads to the following draft for the attack tree:
+![](https://cdn-0.plantuml.com/plantuml/png/PL5TQ-Cm47pNhrWSECuSTp_XY1_kIg7Ga7wyR-MDBIfBHhiYDQN_lP8SWfAysFinCyoEjYmO94vMpQZVSI3eH5950JO-e4k3JmM0Mdo0PZSkR3HQwBGcvWQGOHuNzNLct_Van1mII8ntiD4Bkg8GcJGoGVEaq-IGrBIVfkXEo5MBqowDQ_YZZ1JWfTi_myu7MN4HKmKRQnpzwRq8zJNblnbY8F1Hu0rZ7r2ei783aCoUtVxxcAqtafKckh994cUO_P42e4ER3cVu0M8cumR04jBgEGFNlkRlewjH8RfRp2j6Ax13vgCF_PecykLXjTqxZpPjnKye_iek9gLVC2AFHISNDVM11dBz9QVJEVdcOiHCqjmQ61Vu_HT-djwdLQUY3CjZjAhyoY3dtAhyBMqLKAkgfYpFkRGgbTKY1z6g_2rjlgTLstH3dEmt) 
