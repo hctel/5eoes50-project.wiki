@@ -47,3 +47,49 @@ We can clearly spot the integrated LED reset pattern on D7. We also notice some 
 <div align="center"><i>Zoom on the activity on the digital pins right after startup.</i></div>
 
 By looking at the timings between a falling and a rising edge we get a $\approx 104$ ns time delta. This matches a 9600 bps UART communication, so let's try seeing if this gives us some activity:
+
+```
+❯ picocom -b 9600 /dev/ttyUSB0
+picocom v3.1
+
+port is        : /dev/ttyUSB0
+flowcontrol    : none
+baudrate is    : 9600
+parity is      : none
+databits are   : 8
+stopbits are   : 1
+escape is      : C-a
+local echo is  : no
+noinit is      : no
+noreset is     : no
+hangup is      : no
+nolock is      : no
+send_cmd is    : sz -vv
+receive_cmd is : rz -vv -E
+imap is        :
+omap is        :
+emap is        : crcrlf,delbs,
+logfile is     : none
+initstring     : none
+exit_after is  : not set
+exit is        : no
+
+Type [C-a] [C-h] to see available commands
+Terminal ready
+Enter password:
+```
+This already looks more promising! Let's try finding the Arduino RX by plugging into neighbouring pins and submitting a password:
+```
+Enter password:
+
+*** local echo: yes ***
+Enter password:
+
+*** local echo: yes ***
+pin 12
+pin 10
+>> ACCESS DENIED
+
+Enter password:
+```
+Local echo was turned on to keep track of the attempts. We get nothing when transmitting to pin 12 but it seems to answer properly when we talk to the arduino through pin 10!
