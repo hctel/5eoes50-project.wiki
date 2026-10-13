@@ -157,3 +157,31 @@ def trace_guess(pass_guess, prev_guesses):
     trace = scope.get_last_trace()
     return trace
 ```
+When plotting the traces, some clipping happens during the acquisition, so let's average a few captures:
+```py
+def one_trace_guess(pass_guess, prev_guesses):
+    reset_target(scope)
+    num_char = target.in_waiting()
+    while num_char > 0:
+        target.read(num_char, 10)
+        time.sleep(0.01)
+        num_char = target.in_waiting()
+    scope.reset_clock_phase()
+    scope.arm()
+    scope.adc.samples = 400
+    target.ser.write((prev_guesses + pass_guess).encode() + b'\n')
+    #print("Response:", target.ser.read(50))
+    ret = scope.capture()
+    if ret:
+        print('Timeout happened during acquisition')
+
+    trace = scope.get_last_trace()
+    return trace
+
+def trace_guess(pass_guess, prev_guesses=""):
+    traces = []
+    for i in range(5):
+        trace = one_trace_guess(pass_guess, prev_guesses)
+        traces.append(trace)
+    return np.mean(traces, axis=0)
+```
