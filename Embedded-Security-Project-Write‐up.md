@@ -94,10 +94,18 @@ Enter password:
 ```
 Local echo was turned on to keep track of the attempts. We get nothing when transmitting to pin 12 but it seems to answer properly when we talk to the arduino through pin 10!
 
-We also noticed the integrated LED blinks between when we press enter and get the Access Denied feedback. 
+We also noticed the integrated LED (digital pin 13) blinks between when we press enter and get the Access Denied feedback. 
 
 # Attack vector choice
 Given what was figured out in the previous step, it would make sense to try a timing attack, and if it reveals to be not successful, a power analysis.
 
 This leads to the following draft for the attack tree:
 ![](https://cdn-0.plantuml.com/plantuml/png/PL5TQ-Cm47pNhrWSECuSTp_XY1_kIg7Ga7wyR-MDBIfBHhiYDQN_lP8SWfAysFinCyoEjYmO94vMpQZVSI3eH5950JO-e4k3JmM0Mdo0PZSkR3HQwBGcvWQGOHuNzNLct_Van1mII8ntiD4Bkg8GcJGoGVEaq-IGrBIVfkXEo5MBqowDQ_YZZ1JWfTi_myu7MN4HKmKRQnpzwRq8zJNblnbY8F1Hu0rZ7r2ei783aCoUtVxxcAqtafKckh994cUO_P42e4ER3cVu0M8cumR04jBgEGFNlkRlewjH8RfRp2j6Ax13vgCF_PecykLXjTqxZpPjnKye_iek9gLVC2AFHISNDVM11dBz9QVJEVdcOiHCqjmQ61Vu_HT-djwdLQUY3CjZjAhyoY3dtAhyBMqLKAkgfYpFkRGgbTKY1z6g_2rjlgTLstH3dEmt) 
+
+# Interfacing the target with the ChipWhisperer
+To conduct the attack, we first need to disable the target integrated to the ChipWhisperer. 
+
+The first step is to put the integrated target's GPIO into high impedance mode so it doesn't mess with the actual signals. A guide is available [here](https://github.com/parastuffs/Embedded-Security/wiki/Connecting-to-an-external-target#configure-the-embedded-target-as-high-z).
+
+Next we need to prepare a breadboard circuit to interface the target chip. The setup schematic was inspired from the one below, taken from Chapter 9 (specifically p. 275) of Hardware Hacking Handbook:
+![](https://private-user-images.githubusercontent.com/2773644/667513636-7f387740-80b9-4035-abe4-5a8c4704dcfe.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTE4ODM2NTYsIm5iZiI6MTc5MTg4MzM1NiwicGF0aCI6Ii8yNzczNjQ0LzY2NzUxMzYzNi03ZjM4Nzc0MC04MGI5LTQwMzUtYWJlNC01YThjNDcwNGRjZmUucG5nP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTAxMyUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjEwMTNUMDkyMjM2WiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9MDJkMzlmMGQzMTI2YzZhNmJmNTJlMzE0ODYwNWJhZTEyOTFhNTRiOWYyOGNjOGI1MDU2YmY3M2E5OTBkNGM1NiZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGcG5nIn0.xlonz4BthBr6aQi9Dr_KQl0tRxrMrQREe_7zTTKrheM)
