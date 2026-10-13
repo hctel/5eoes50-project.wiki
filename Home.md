@@ -109,3 +109,51 @@ The first step is to put the integrated target's GPIO into high impedance mode s
 
 Next we need to prepare a breadboard circuit to interface the target chip. The setup schematic was inspired from the one below, taken from Chapter 9 (specifically p. 275) of Hardware Hacking Handbook:
 ![](https://private-user-images.githubusercontent.com/2773644/667513636-7f387740-80b9-4035-abe4-5a8c4704dcfe.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTE4ODM2NTYsIm5iZiI6MTc5MTg4MzM1NiwicGF0aCI6Ii8yNzczNjQ0LzY2NzUxMzYzNi03ZjM4Nzc0MC04MGI5LTQwMzUtYWJlNC01YThjNDcwNGRjZmUucG5nP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTAxMyUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjEwMTNUMDkyMjM2WiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9MDJkMzlmMGQzMTI2YzZhNmJmNTJlMzE0ODYwNWJhZTEyOTFhNTRiOWYyOGNjOGI1MDU2YmY3M2E5OTBkNGM1NiZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGcG5nIn0.xlonz4BthBr6aQi9Dr_KQl0tRxrMrQREe_7zTTKrheM)
+
+To make it work with our target, we had to wire digital pins 10 and 11 (atmega pins 16 and 17) to the chipwhisperer's UART pins, and the pin 13 (atmega pin 19) to the chipwhisperer's TRIG input pin. 
+
+We can now test if the notebook can talk to the target with the following code:
+```py
+%run "../../0.CW-NANO/chipwhisperer/jupyter/Setup_Scripts/Setup_Generic.ipynb"
+
+scope = cw.scope()
+target = cw.target(scope, cw.targets.SimpleSerial2)
+target.baud = 9600
+
+print("Boot message:", target.ser.read(50))
+target.ser.write(b"1234\n")
+print("Response:", target.ser.read(50))
+```
+
+This prints us the following output:
+```
+print("Boot message:", target.ser.read(50))   # read up to 50 bytes
+ 
+# Send a wrong password
+target.ser.write(b"1234\n")
+print("Response:", target.ser.read(50))
+```
+The connection is therefore sucessuly made! 
+
+# Implementing the attack
+Let's use the lab's notebook as a starting canvas. We can define a `trace_guess` function which captures the power trace for a given guess:
+```py
+def trace_guess(pass_guess, prev_guesses):
+    reset_target(scope)
+    num_char = target.in_waiting()
+    while num_char > 0:
+        target.read(num_char, 10)
+        time.sleep(0.01)
+        num_char = target.in_waiting()
+    scope.reset_clock_phase()
+    scope.arm()
+    scope.adc.samples = 400
+    target.ser.write((prev_guesses + pass_guess).encode() + b'\n')
+    #print("Response:", target.ser.read(50))
+    ret = scope.capture()
+    if ret:
+        print('Timeout happened during acquisition')
+
+    trace = scope.get_last_trace()
+    return trace
+```
