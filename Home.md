@@ -286,3 +286,13 @@ print("Password found!!")
 print(f"Final password: {found_pass}")
 ```
 
+# Countermeasure
+When looking at the Vault's source code, we can figure out very easily that the password is verified in an iterative way. We can therefore imagine implementing some dummy code that runs only to randomly mess up the power draw without any effect on the original purpose.
+
+As a random source, one can use a floating analog input pin measure. The ways to increase power draw are then only limited by imagination. The following code was added to the password check function:
+```cpp
+int analogReadResult = analogRead(A0);
+for(int j = 0; j < analogReadResult; j++) {
+  3.14145225 * ((float) analogRead(A0)) / 2;
+}
+```
