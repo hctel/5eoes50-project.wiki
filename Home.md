@@ -253,3 +253,36 @@ When testing the function with an empty previous guess, we get the following sco
 ![](https://raw.githubusercontent.com/hctel/5eoes50-project/refs/heads/master/screenshots/scores_prevempty.png)
 The first candidate seems to be `f`, which matches the hint we were given!
 
+Let's then implement the get_max_letter function we just defined into a loop to crack the whole password:
+```py
+found_pass = ""
+while True:
+    next_char = get_max_letter(found_pass)
+    found_pass += next_char
+    print(f"Found password so far: {found_pass}")
+```
+
+This code can work great, but it can't detect if it found the password. Let's add this small part right before the return of `one_trace_guess`:
+```py
+response = target.ser.read(34)
+if ">> ACCESS DENIED" not in response:
+    raise Exception("Unexpected response from target, expected '>> ACCESS DENIED'")
+```
+It detects when the access isn't denied anymore and throws an error that can be caught later.
+
+Putting all of this together, we can write the following code to exit the loop when the password is found:
+```
+found_pass = ""
+while True:
+    try:
+        next_char = get_max_letter(found_pass)
+        found_pass += next_char
+        print(f"Found password so far: {found_pass}")
+    except Exception as e:
+        break
+
+
+print("Password found!!")
+print(f"Final password: {found_pass}")
+```
+
