@@ -193,7 +193,8 @@ def trace_guess(pass_guess, prev_guesses=""):
 Plotting the averaged traces, we get the following graph:
 ![](https://github.com/hctel/5eoes50-project/blob/master/screenshots/5avg-trace-allchars.png)
 
-We can see there is some power draw at the beginning of the capture, let's focus on that part to run our attack.
+We can see there is some power draw at the beginning of the capture, let's focus on that part to run our attack:
+![](https://raw.githubusercontent.com/hctel/5eoes50-project/refs/heads/master/screenshots/5avg-trace-allchars-zoom.png)
 
 We want to give each character a score based on how far it is from the mean power draw trace, let's do this using numpy:
 ```py
