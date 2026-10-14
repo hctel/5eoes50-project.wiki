@@ -100,7 +100,7 @@ We also noticed the integrated LED (digital pin 13) blinks between when we press
 Given what was figured out in the previous step, it would make sense to try a timing attack, and if it reveals to be not successful, a power analysis.
 
 This leads to the following draft for the attack tree:
-![](https://cdn-0.plantuml.com/plantuml/png/PL5TQ-Cm47pNhrWSECuSTp_XY1_kIg7Ga7wyR-MDBIfBHhiYDQN_lP8SWfAysFinCyoEjYmO94vMpQZVSI3eH5950JO-e4k3JmM0Mdo0PZSkR3HQwBGcvWQGOHuNzNLct_Van1mII8ntiD4Bkg8GcJGoGVEaq-IGrBIVfkXEo5MBqowDQ_YZZ1JWfTi_myu7MN4HKmKRQnpzwRq8zJNblnbY8F1Hu0rZ7r2ei783aCoUtVxxcAqtafKckh994cUO_P42e4ER3cVu0M8cumR04jBgEGFNlkRlewjH8RfRp2j6Ax13vgCF_PecykLXjTqxZpPjnKye_iek9gLVC2AFHISNDVM11dBz9QVJEVdcOiHCqjmQ61Vu_HT-djwdLQUY3CjZjAhyoY3dtAhyBMqLKAkgfYpFkRGgbTKY1z6g_2rjlgTLstH3dEmt) 
+![](https://raw.githubusercontent.com/hctel/5eoes50-project/refs/heads/master/screenshots/arduino_ext_target.png) 
 
 # Interfacing the target with the ChipWhisperer
 To conduct the attack, we first need to disable the target integrated to the ChipWhisperer. 
@@ -136,7 +136,7 @@ print("Response:", target.ser.read(50))
 The connection is therefore sucessuly made! 
 
 # Implementing the attack
-Let's use the lab's notebook as a starting canvas. We can define a `trace_guess` function which captures the power trace for a given guess:
+Let's use the [lab's notebook](https://github.com/newaetech/chipwhisperer-jupyter/blob/dee4ddd71fa534457b97df6880ad4fecbc77bb94/courses/sca101/Lab%202_1B%20-%20Power%20Analysis%20for%20Password%20Bypass%20(MAIN).ipynb) as a starting canvas. We can define a `trace_guess` function which captures the power trace for a given guess:
 ```py
 def trace_guess(pass_guess, prev_guesses):
     reset_target(scope)
@@ -185,3 +185,5 @@ def trace_guess(pass_guess, prev_guesses=""):
         traces.append(trace)
     return np.mean(traces, axis=0)
 ```
+Plotting the averaged traces, we get the following graph:
+![](https://github.com/hctel/5eoes50-project/blob/master/screenshots/5avg-trace-allchars.png)
