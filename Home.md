@@ -2,6 +2,13 @@ During our Embedded Security course, we had to complete a black box attack on an
 
 The goal is to acquire a salt+hash and to decode its associated secret.
 
+We know* that:
+* The password is using ASCII characters taken from the decimal range 33 (!) to 126 (~).
+* For the duration of the password verification, the pin `13` is pulled high. It stays low otherwise.
+* The first character of the password is `f`.
+
+*\*: Understand that we were [given hints](https://github.com/parastuffs/Embedded-Security/wiki/Hints)*
+
 # Target behaviour analysis
 The first obvious thing to do was to check the serial monitor (pins 0 and 1). By opening a serial monitor on a computer on the [most used standard baud rates](https://lucidar.me/en/serialib/most-used-baud-rates-table/) we can figure out the actual target baud rate.
 
@@ -100,7 +107,7 @@ We also noticed the integrated LED (digital pin 13) blinks between when we press
 Given what was figured out in the previous step, it would make sense to try a timing attack, and if it reveals to be not successful, a power analysis.
 
 This leads to the following draft for the attack tree:
-![](https://raw.githubusercontent.com/hctel/5eoes50-project/refs/heads/master/screenshots/arduino_ext_target.png) 
+![](https://www.plantuml.com/plantuml/png/PL5TQ-Cm47pNhrWSECuSTp_XY1_kIg7Ga7wyR-MDBIfBHhiYDQN_lP8SWfAysFinCyoEjYmO94vMpQZVSI3eH5950JO-e4k3JmM0Mdo0PZSkR3HQwBGcvWQGOHuNzNLct_Van1mII8ntiD4Bkg8GcJGoGVEaq-IGrBIVfkXEo5MBqowDQ_YZZ1JWfTi_myu7MN4HKmKRQnpzwRq8zJNblnbY8F1Hu0rZ7r2ei783aCoUtVxxcAqtafKckh994cUO_P42e4ER3cVu0M8cumR04jBgEGFNlkRlewjH8RfRp2j6Ax13vgCF_PecykLXjTqxZpPjnKye_iek9gLVC2AFHISNDVM11dBz9QVJEVdcOiHCqjmQ61Vu_HT-djwdLQUY3CjZjAhyoY3dtAhyBMqLKAkgfYpFkRGgbTKY1z6g_2rjlgTLstH3dEmt) 
 
 # Interfacing the target with the ChipWhisperer
 To conduct the attack, we first need to disable the target integrated to the ChipWhisperer. 
@@ -108,7 +115,7 @@ To conduct the attack, we first need to disable the target integrated to the Chi
 The first step is to put the integrated target's GPIO into high impedance mode so it doesn't mess with the actual signals. A guide is available [here](https://github.com/parastuffs/Embedded-Security/wiki/Connecting-to-an-external-target#configure-the-embedded-target-as-high-z).
 
 Next we need to prepare a breadboard circuit to interface the target chip. The setup schematic was inspired from the one below, taken from Chapter 9 (specifically p. 275) of Hardware Hacking Handbook:
-![](https://private-user-images.githubusercontent.com/2773644/667513636-7f387740-80b9-4035-abe4-5a8c4704dcfe.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTE4ODM2NTYsIm5iZiI6MTc5MTg4MzM1NiwicGF0aCI6Ii8yNzczNjQ0LzY2NzUxMzYzNi03ZjM4Nzc0MC04MGI5LTQwMzUtYWJlNC01YThjNDcwNGRjZmUucG5nP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTAxMyUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjEwMTNUMDkyMjM2WiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9MDJkMzlmMGQzMTI2YzZhNmJmNTJlMzE0ODYwNWJhZTEyOTFhNTRiOWYyOGNjOGI1MDU2YmY3M2E5OTBkNGM1NiZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGcG5nIn0.xlonz4BthBr6aQi9Dr_KQl0tRxrMrQREe_7zTTKrheM)
+![](https://raw.githubusercontent.com/hctel/5eoes50-project/refs/heads/master/screenshots/arduino_ext_target.png)
 
 To make it work with our target, we had to wire digital pins 10 and 11 (atmega pins 16 and 17) to the chipwhisperer's UART pins, and the pin 13 (atmega pin 19) to the chipwhisperer's TRIG input pin. 
 
@@ -147,7 +154,6 @@ def trace_guess(pass_guess, prev_guesses):
         num_char = target.in_waiting()
     scope.reset_clock_phase()
     scope.arm()
-    scope.adc.samples = 400
     target.ser.write((prev_guesses + pass_guess).encode() + b'\n')
     #print("Response:", target.ser.read(50))
     ret = scope.capture()
@@ -168,7 +174,6 @@ def one_trace_guess(pass_guess, prev_guesses):
         num_char = target.in_waiting()
     scope.reset_clock_phase()
     scope.arm()
-    scope.adc.samples = 400
     target.ser.write((prev_guesses + pass_guess).encode() + b'\n')
     #print("Response:", target.ser.read(50))
     ret = scope.capture()
@@ -187,3 +192,63 @@ def trace_guess(pass_guess, prev_guesses=""):
 ```
 Plotting the averaged traces, we get the following graph:
 ![](https://github.com/hctel/5eoes50-project/blob/master/screenshots/5avg-trace-allchars.png)
+
+We can see there is some power draw at the beginning of the capture, let's focus on that part to run our attack.
+
+We want to give each character a score based on how far it is from the mean power draw trace, let's do this using numpy:
+```py
+meas = {}
+for char in LIST_OF_VALID_CHARACTERS:
+    trace = trace_guess(char, prev_guesses)[100:300]
+    meas[char] = trace
+    print(f"Character: {char}")
+
+chars = sorted(meas)
+meas_matrix = np.vstack([meas[char] for char in chars])
+
+mean_trace = np.mean(meas_matrix, axis=0)
+power_deltas = meas_matrix - mean_trace
+```
+
+We also want to limit ourselves to only a part of the samples not to give the noise a higher score. We only calculate the score when the spread is at its maximum:
+```py
+spread = np.max(np.abs(power_deltas), axis=0)
+leak_time = int(np.argmax(spread))
+
+scores = np.abs(power_deltas[:, leak_time])
+```
+
+Let's put this all together into a function to use it in a loop to find the password:
+```py
+def get_max_letter(prev_guesses=""):
+    meas = {}
+    for char in LIST_OF_VALID_CHARACTERS:
+        trace = trace_guess(char, prev_guesses)[100:300]
+        meas[char] = trace
+        print(f"Character: {char}")
+
+    chars = sorted(meas)
+    meas_matrix = np.vstack([meas[char] for char in chars])
+
+    mean_trace = np.mean(meas_matrix, axis=0)
+    power_deltas = meas_matrix - mean_trace
+
+    spread = np.max(np.abs(power_deltas), axis=0)
+    leak_time = int(np.argmax(spread))
+
+    scores = np.abs(power_deltas[:, leak_time])
+
+    plt.figure(figsize=(12, 6))
+    for char, score in zip(chars, scores):
+        print(f"Character: {char}, Score: {score}")
+        plt.title(f"Leakage at sample {leak_time}, prev guesses: '{prev_guesses}'")
+        plt.bar(char, score, color='red' if score == np.min(scores) else 'green' if score == np.max(scores) else 'blue')
+
+    plt.show()
+    return chars[np.argmax(scores)]
+```
+
+When testing the function with an empty previous guess, we get the following scores:
+![](https://raw.githubusercontent.com/hctel/5eoes50-project/refs/heads/master/screenshots/scores_prevempty.png)
+The first candidate seems to be `f`, which matches the hint we were given!
+
