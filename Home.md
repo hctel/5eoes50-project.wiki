@@ -112,11 +112,21 @@ To conduct the attack, we first need to disable the target integrated to the Chi
 
 The first step is to put the integrated target's GPIO into high impedance mode so it doesn't mess with the actual signals. A guide is available [here](https://github.com/parastuffs/Embedded-Security/wiki/Connecting-to-an-external-target#configure-the-embedded-target-as-high-z).
 
-We also have to disconnect the integrated target's Measure and Glitch pads from the ChipWhisperer. This can be done by desoldering the two pads (circled in blue in the following picture):
+We also have to disconnect the integrated target's Measure and Glitch pads from the ChipWhisperer. This can be done by desoldering the two pads on the target side (circled in blue in the following picture):
 ![](https://raw.githubusercontent.com/hctel/5eoes50-project/refs/heads/master/screenshots/cwnano.png)
 
 Next we need to prepare a breadboard circuit to interface the target chip. The setup schematic was inspired from the one below, taken from Chapter 9 (specifically p. 275) of Hardware Hacking Handbook:
 ![](https://raw.githubusercontent.com/hctel/5eoes50-project/refs/heads/master/screenshots/arduino_ext_target.png)
+
+This step is needed to allow us to measure only the current going into the Atmega's CPU and better filter it. If we left the target on the Arduino we would have measured some other currents as well (Embedded USB to TTL converter, integrated voltage regulators, ...) which could've possibly led to wrong measurements.
+
+By looking at the [ChipWhisperer's 20-Pin connector doc](https://chipwhisperer.readthedocs.io/en/latest/Capture/20-pin-connector.html#pin-descriptions) we can figure out the following connections:
+
+|Arduino Uno pin|Atmega 326 Pin|CW 20-Pin|Pin Description|
+|-|-|-|-|
+|10|16|12|RX (Atmega side)|
+|11|17|10|TX (Atmega side)|
+|13|19|16|Trigger (Integrated LED)|
 
 To make it work with our target, we had to wire digital pins 10 and 11 (atmega pins 16 and 17) to the chipwhisperer's UART pins, and the pin 13 (atmega pin 19) to the chipwhisperer's TRIG input pin. 
 
@@ -267,19 +277,21 @@ This code can work great, but it can't detect if it found the password. Let's ad
 ```py
 response = target.ser.read(34)
 if ">> ACCESS DENIED" not in response:
-    raise Exception("Unexpected response from target, expected '>> ACCESS DENIED'")
+    raise EndOfPasswordRunException("Unexpected response from target, expected '>> ACCESS DENIED'")
 ```
 It detects when the access isn't denied anymore and throws an error that can be caught later.
 
 Putting all of this together, we can write the following code to exit the loop when the password is found:
-```
+```py
 found_pass = ""
 while True:
     try:
         next_char = get_max_letter(found_pass)
         found_pass += next_char
         print(f"Found password so far: {found_pass}")
-    except Exception as e:
+    except EndOfPasswordRunException as e:
+        found_pass += e.message # NOTE: EndOfPasswordException is also caught in get_max_letter() and re-raised from there with the tested charag
+        print(f"Found password so far: {found_pass}")
         break
 
 
