@@ -108,6 +108,8 @@ This leads to the following draft for the attack tree:
 ![](https://www.plantuml.com/plantuml/png/PL5TQ-Cm47pNhrWSECuSTp_XY1_kIg7Ga7wyR-MDBIfBHhiYDQN_lP8SWfAysFinCyoEjYmO94vMpQZVSI3eH5950JO-e4k3JmM0Mdo0PZSkR3HQwBGcvWQGOHuNzNLct_Van1mII8ntiD4Bkg8GcJGoGVEaq-IGrBIVfkXEo5MBqowDQ_YZZ1JWfTi_myu7MN4HKmKRQnpzwRq8zJNblnbY8F1Hu0rZ7r2ei783aCoUtVxxcAqtafKckh994cUO_P42e4ER3cVu0M8cumR04jBgEGFNlkRlewjH8RfRp2j6Ax13vgCF_PecykLXjTqxZpPjnKye_iek9gLVC2AFHISNDVM11dBz9QVJEVdcOiHCqjmQ61Vu_HT-djwdLQUY3CjZjAhyoY3dtAhyBMqLKAkgfYpFkRGgbTKY1z6g_2rjlgTLstH3dEmt) 
 
 # Interfacing the target with the ChipWhisperer
+Let's use a ChipWhisperer nano to attack the vault. It will allow us to both send UART commands and measure a voltage (in this case the supply voltage after going through a shunt resistor) inside a convenient [Jupyter Notebook](https://github.com/hctel/5eoes50-project/blob/master/notebook/attack_impl.ipynb). 
+
 To conduct the attack, we first need to disable the target integrated to the ChipWhisperer. 
 
 The first step is to put the integrated target's GPIO into high impedance mode so it doesn't mess with the actual signals. A guide is available [here](https://github.com/parastuffs/Embedded-Security/wiki/Connecting-to-an-external-target#configure-the-embedded-target-as-high-z).
@@ -127,6 +129,11 @@ By looking at the [ChipWhisperer's 20-Pin connector doc](https://chipwhisperer.r
 |10|16|12|RX (Atmega side)|
 |11|17|10|TX (Atmega side)|
 |13|19|16|Trigger (Integrated LED)|
+|GND|(Any breadboard ground)|2|Ground|
+|+5V|(Any breadboard +5V)|8|VREF|
+|/|7|Measure center pin|Shunt voltage|
+|GND|8|Measure outer pins|Measure ground|
+
 
 To make it work with our target, we had to wire digital pins 10 and 11 (atmega pins 16 and 17) to the chipwhisperer's UART pins, and the pin 13 (atmega pin 19) to the chipwhisperer's TRIG input pin. 
 
