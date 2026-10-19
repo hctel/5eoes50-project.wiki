@@ -7,7 +7,7 @@ We know* that:
 * For the duration of the password verification, the pin `13` is pulled high. It stays low otherwise.
 * The first character of the password is `f`.
 
-*\*: Understand that we were [given hints](https://github.com/parastuffs/Embedded-Security/wiki/Hints)*
+*\*: Understand that we were given [hints](https://github.com/parastuffs/Embedded-Security/wiki/Hints)*
 
 # Target behaviour analysis
 The first obvious thing to do was to check the serial monitor (pins 0 and 1). By opening a serial monitor on a computer on the [most used standard baud rates](https://lucidar.me/en/serialib/most-used-baud-rates-table/) we can figure out the actual target baud rate.
@@ -91,8 +91,6 @@ Enter password:
 
 *** local echo: yes ***
 Enter password:
-
-*** local echo: yes ***
 pin 12
 pin 10
 >> ACCESS DENIED
@@ -113,6 +111,9 @@ This leads to the following draft for the attack tree:
 To conduct the attack, we first need to disable the target integrated to the ChipWhisperer. 
 
 The first step is to put the integrated target's GPIO into high impedance mode so it doesn't mess with the actual signals. A guide is available [here](https://github.com/parastuffs/Embedded-Security/wiki/Connecting-to-an-external-target#configure-the-embedded-target-as-high-z).
+
+We also have to disconnect the integrated target's Measure and Glitch pads from the ChipWhisperer. This can be done by desoldering the two pads (circled in blue in the following picture):
+![](https://raw.githubusercontent.com/hctel/5eoes50-project/refs/heads/master/screenshots/cwnano.png)
 
 Next we need to prepare a breadboard circuit to interface the target chip. The setup schematic was inspired from the one below, taken from Chapter 9 (specifically p. 275) of Hardware Hacking Handbook:
 ![](https://raw.githubusercontent.com/hctel/5eoes50-project/refs/heads/master/screenshots/arduino_ext_target.png)
