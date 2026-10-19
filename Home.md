@@ -5,7 +5,7 @@ The goal is to acquire a salt+hash and to decode its associated secret.
 We know* that:
 * The password is using ASCII characters taken from the decimal range 33 (!) to 126 (~).
 * For the duration of the password verification, the pin `13` is pulled high. It stays low otherwise.
-* The first character of the password is `f`.
+* The first character of the password is `f`.https://github.com/hctel/5eoes50-project/blob/master/notebook/attack_impl.ipynb
 
 *\*: Understand that we were given [hints](https://github.com/parastuffs/Embedded-Security/wiki/Hints)*
 
@@ -108,7 +108,7 @@ This leads to the following draft for the attack tree:
 ![](https://www.plantuml.com/plantuml/png/PL5TQ-Cm47pNhrWSECuSTp_XY1_kIg7Ga7wyR-MDBIfBHhiYDQN_lP8SWfAysFinCyoEjYmO94vMpQZVSI3eH5950JO-e4k3JmM0Mdo0PZSkR3HQwBGcvWQGOHuNzNLct_Van1mII8ntiD4Bkg8GcJGoGVEaq-IGrBIVfkXEo5MBqowDQ_YZZ1JWfTi_myu7MN4HKmKRQnpzwRq8zJNblnbY8F1Hu0rZ7r2ei783aCoUtVxxcAqtafKckh994cUO_P42e4ER3cVu0M8cumR04jBgEGFNlkRlewjH8RfRp2j6Ax13vgCF_PecykLXjTqxZpPjnKye_iek9gLVC2AFHISNDVM11dBz9QVJEVdcOiHCqjmQ61Vu_HT-djwdLQUY3CjZjAhyoY3dtAhyBMqLKAkgfYpFkRGgbTKY1z6g_2rjlgTLstH3dEmt) 
 
 # Interfacing the target with the ChipWhisperer
-Let's use a ChipWhisperer nano to attack the vault. It will allow us to both send UART commands and measure a voltage (in this case the supply voltage after going through a shunt resistor) inside a convenient [Jupyter Notebook](https://github.com/hctel/5eoes50-project/blob/master/notebook/attack_impl.ipynb). 
+Let's use a ChipWhisperer nano to attack the vault. It will allow us to both send UART commands and measure a voltage (in this case the supply voltage after going through a shunt resistor) inside [a handy Jupyter Notebook](https://github.com/hctel/5eoes50-project/blob/master/notebook/attack_impl.ipynb). 
 
 To conduct the attack, we first need to disable the target integrated to the ChipWhisperer. 
 
@@ -133,9 +133,6 @@ By looking at the [ChipWhisperer's 20-Pin connector doc](https://chipwhisperer.r
 |+5V|(Any breadboard +5V)|8|VREF|
 |/|7|Measure center pin|Shunt voltage|
 |GND|8|Measure outer pins|Measure ground|
-
-
-To make it work with our target, we had to wire digital pins 10 and 11 (atmega pins 16 and 17) to the chipwhisperer's UART pins, and the pin 13 (atmega pin 19) to the chipwhisperer's TRIG input pin. 
 
 We can now test if the notebook can talk to the target with the following code:
 ```py
