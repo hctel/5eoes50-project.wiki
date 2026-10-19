@@ -211,6 +211,8 @@ Plotting the averaged traces, we get the following graph:
 We can see there is some power draw at the beginning of the capture, let's focus on that part to run our attack:
 ![](https://raw.githubusercontent.com/hctel/5eoes50-project/refs/heads/master/screenshots/5avg-trace-allchars-zoom.png)
 
+We can clearly see that `f`'s trace (dashed cyan) differs from all the others power traces around sample #225. This comforts us into our idea of exploiting a power analysis attack on the target.
+
 We want to give each character a score based on how far it is from the mean power draw trace, let's do this using numpy:
 ```py
 meas = {}
@@ -294,13 +296,29 @@ while True:
         found_pass += next_char
         print(f"Found password so far: {found_pass}")
     except EndOfPasswordRunException as e:
-        found_pass += e.message # NOTE: EndOfPasswordException is also caught in get_max_letter() and re-raised from there with the tested charag
+        found_pass += e.message # NOTE: EndOfPasswordException is also caught in get_max_letter() and re-raised from there with the tested character
         print(f"Found password so far: {found_pass}")
         break
 
 
 print("Password found!!")
 print(f"Final password: {found_pass}")
+```
+
+## Attack run
+*Note: the whole attack run notebook is available [here](https://github.com/hctel/5eoes50-project/blob/master/notebook/attack_impl.ipynb).*
+
+One attack takes around 20 minutes because of Python's processing time and the 10 traces we need to capture for a single letter to average them.
+
+Once the attack is over, the target rewards us with the secret we've been looking for:
+```
+Found password so far: f7-@Jp0w
+Password found!!
+Final password: f7-@Jp0w
+Now testing the password...
+Response: ed section
+Here is your salt: 643A3823
+Here is your hash: 35F14EE7A7BA11A4852335A7D8D60E5B49F6EEDE46627CDA79CCA8D043AC028A
 ```
 
 # Countermeasure
@@ -313,3 +331,12 @@ for(int j = 0; j < analogReadResult; j++) {
   3.14145225 * ((float) analogRead(A0)) / 2;
 }
 ```
+
+Let's run a few attack attempts on the first letter:
+
+// TODO
+
+We can clearly see that between two runs, the score of each character completely changes. The implemented patch therefore prevents our attack to be further exploted.
+
+# Vulnerability analysis
+// TODO
