@@ -340,7 +340,9 @@ Let's run a few attack attempts on the first letter:
 ![](https://raw.githubusercontent.com/hctel/5eoes50-project/refs/heads/countermeasure-test/screenshots/post_countermeasure_2.png)
 ![](https://raw.githubusercontent.com/hctel/5eoes50-project/refs/heads/countermeasure-test/screenshots/post_countermeasure_3.png)
 
-We can clearly see that between two runs, the score of each character completely changes. The implemented patch therefore prevents our attack to be further exploted.
+We can clearly see that between two runs, the score of each character completely changes. The implemented patch therefore prevents our attack to be further exploited.
+
+Moreover, the sample at which the leakage is analysed is always different (between 118 and 245 on these three runs). This further proofs that the countermeasure successfully prevents our attack to be run.
 
 # Vulnerability analysis
 // TODO
