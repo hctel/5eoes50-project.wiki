@@ -340,6 +340,20 @@ We can clearly see that between two runs, the score of each character completely
 
 Moreover, the sample at which the leakage is analysed is always different (between 118 and 245 on these three runs). This further proofs that the countermeasure successfully prevents our attack to be run.
 
+Finally, let's compare the power traces for each character, before and after the patch:
+### Before the patch
+![](https://github.com/hctel/5eoes50-project/blob/countermeasure-test/screenshots/5avg-trace-allchars.png?raw=true)
+### After the patch
+![](https://github.com/hctel/5eoes50-project/blob/countermeasure-test/screenshots/5avg-trace-allchars-postcm.png?raw=true)
+
+When zooming into the leaking section:
+### Before the patch
+![](https://github.com/hctel/5eoes50-project/blob/countermeasure-test/screenshots/5avg-trace-allchars-zoom.png?raw=true)
+### After the patch
+![](https://github.com/hctel/5eoes50-project/blob/countermeasure-test/screenshots/5avg-trace-allchars-postcm-zoom.png?raw=true
+
+We can clearly see the randomness drowns the leakage, which nullifies our attack method.
+
 # Final attack tree
 Our attack can be modelled with this attack tree:
 ![](https://github.com/hctel/5eoes50-project/blob/master/screenshots/attacktree.png?raw=true)
