@@ -361,5 +361,6 @@ Our attack can be modelled with this attack tree:
 Note that the countermeasure in the "Exploitation" section is only proposed. Both the attack tree and this write-up doesn't cover how to bypass this countermeasure.
 
 # Vulnerability analysis
-## CVSS Score
-Our attack on the devices yields us a 2.4 (low) score on the CVSS v4.0 Calculator (result vector: `CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:L/SI:N/SA:N/MAV:P/MAC:L/MAT:N/MPR:N/MUI:N/MVC:L/MVI:N/MVA:N/MSC:L/MSI:N/MSA:N/AU:N/R:A/V:D/RE:L`). 
+Our attack on the devices yields us a [2.4 (low) score](## "Result Vector: CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:L/SI:N/SA:N/MAV:P/MAC:L/MAT:N/MPR:N/MUI:N/MVC:L/MVI:N/MVA:N/MSC:L/MSI:N/MSA:N/AU:N/R:A/V:D/RE:L.") on the CVSS v4.0 Calculator. 
+
+That low score comes from the fact that the attack requires a physical access to the device, and only has a low impact on vulnerability. The hash and salt result from a plaintext string stored on the device as well, which couldn't be retrieved.
