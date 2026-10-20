@@ -345,4 +345,5 @@ We can clearly see that between two runs, the score of each character completely
 Moreover, the sample at which the leakage is analysed is always different (between 118 and 245 on these three runs). This further proofs that the countermeasure successfully prevents our attack to be run.
 
 # Vulnerability analysis
-// TODO
+## CVSS Score
+Our attack on the devices yields us a 2.4 (low) score on the CVSS v4.0 Calculator (result vector: `CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:L/SI:N/SA:N/MAV:P/MAC:L/MAT:N/MPR:N/MUI:N/MVC:L/MVI:N/MVA:N/MSC:L/MSI:N/MSA:N/AU:N/R:A/V:D/RE:L`). 
