@@ -350,7 +350,7 @@ When zooming into the leaking section:
 ### Before the patch
 ![](https://github.com/hctel/5eoes50-project/blob/countermeasure-test/screenshots/5avg-trace-allchars-zoom.png?raw=true)
 ### After the patch
-![](https://github.com/hctel/5eoes50-project/blob/countermeasure-test/screenshots/5avg-trace-allchars-postcm-zoom.png?raw=true
+![](https://github.com/hctel/5eoes50-project/blob/countermeasure-test/screenshots/5avg-trace-allchars-postcm-zoom.png?raw=true)
 
 We can clearly see the randomness drowns the leakage, which nullifies our attack method.
 
