@@ -142,7 +142,7 @@ print("Response:", target.ser.read(50))
 ```
 
 This prints us the following output:
-```
+```py
 print("Boot message:", target.ser.read(50))   # read up to 50 bytes
  
 # Send a wrong password
