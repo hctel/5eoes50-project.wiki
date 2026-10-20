@@ -2,10 +2,7 @@ During our Embedded Security course, we had to complete a black box attack on an
 
 The goal is to acquire a salt+hash and to decode its associated secret.
 
-We know* that:int analogReadResult = analogRead(A0);
-for(int j = 0; j < analogReadResult; j++) {
-  3.14145225 * ((float) analogRead(A0)) / 2;
-}
+We know* that:
 * The password is using ASCII characters taken from the decimal range 33 (!) to 126 (~).
 * For the duration of the password verification, the pin `13` is pulled high. It stays low otherwise.
 * The first character of the password is `f`.
