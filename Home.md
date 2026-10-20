@@ -8,7 +8,7 @@ for(int j = 0; j < analogReadResult; j++) {
 }
 * The password is using ASCII characters taken from the decimal range 33 (!) to 126 (~).
 * For the duration of the password verification, the pin `13` is pulled high. It stays low otherwise.
-* The first character of the password is `f`.https://github.com/hctel/5eoes50-project/blob/master/notebook/attack_impl.ipynb
+* The first character of the password is `f`.
 
 *\*: Understand that we were given [hints](https://github.com/parastuffs/Embedded-Security/wiki/Hints)*
 
