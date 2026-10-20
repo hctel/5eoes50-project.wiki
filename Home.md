@@ -114,6 +114,9 @@ We also have to disconnect the integrated target's Measure and Glitch pads from 
 Next we need to prepare a breadboard circuit to interface the target chip. The setup schematic was inspired from the one below, taken from Chapter 9 (specifically p. 275) of Hardware Hacking Handbook (ISBN 978-1593278748):
 ![](https://raw.githubusercontent.com/hctel/5eoes50-project/refs/heads/master/screenshots/arduino_ext_target.png)
 
+
+*Note that Probe A was connected by the schematic's author for their implementation. It won't be needed here.*
+
 This step is needed to allow us to measure only the current going into the Atmega's CPU and better filter it. If we left the target on the Arduino we would have measured some other currents as well (Embedded USB to TTL converter, integrated voltage regulators, ...) which could've possibly led to wrong measurements.
 
 By looking at the [ChipWhisperer's 20-Pin connector doc](https://chipwhisperer.readthedocs.io/en/latest/Capture/20-pin-connector.html#pin-descriptions) we can figure out the following connections:
@@ -125,7 +128,7 @@ By looking at the [ChipWhisperer's 20-Pin connector doc](https://chipwhisperer.r
 |13|19|16|Trigger (Integrated LED)|
 |GND|(Any breadboard ground)|2|Ground|
 |+5V|(Any breadboard +5V)|8|VREF|
-|/|7|Measure center pin|Shunt voltage|
+|/|7 ("Probe B")|Measure center pin|Shunt voltage|
 |GND|8|Measure outer pins|Measure ground|
 
 We can now test if the notebook can talk to the target with the following code:
