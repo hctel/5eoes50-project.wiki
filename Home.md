@@ -2,7 +2,10 @@ During our Embedded Security course, we had to complete a black box attack on an
 
 The goal is to acquire a salt+hash and to decode its associated secret.
 
-We know* that:
+We know* that:int analogReadResult = analogRead(A0);
+for(int j = 0; j < analogReadResult; j++) {
+  3.14145225 * ((float) analogRead(A0)) / 2;
+}
 * The password is using ASCII characters taken from the decimal range 33 (!) to 126 (~).
 * For the duration of the password verification, the pin `13` is pulled high. It stays low otherwise.
 * The first character of the password is `f`.https://github.com/hctel/5eoes50-project/blob/master/notebook/attack_impl.ipynb
@@ -333,8 +336,9 @@ for(int j = 0; j < analogReadResult; j++) {
 ```
 
 Let's run a few attack attempts on the first letter:
-
-// TODO
+![](https://raw.githubusercontent.com/hctel/5eoes50-project/refs/heads/countermeasure-test/screenshots/post_countermeasure_1.png)
+![](https://raw.githubusercontent.com/hctel/5eoes50-project/refs/heads/countermeasure-test/screenshots/post_countermeasure_2.png)
+![](https://raw.githubusercontent.com/hctel/5eoes50-project/refs/heads/countermeasure-test/screenshots/post_countermeasure_3.png)
 
 We can clearly see that between two runs, the score of each character completely changes. The implemented patch therefore prevents our attack to be further exploted.
 
