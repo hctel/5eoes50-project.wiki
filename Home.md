@@ -104,12 +104,6 @@ Local echo was turned on to keep track of the attempts. We get nothing when tran
 
 We also noticed the integrated LED (digital pin 13) blinks between when we press enter and get the Access Denied feedback. 
 
-# Attack vector choice
-Given what was figured out in the previous step, it would make sense to try a timing attack, and if it reveals to be not successful, a power analysis.
-
-This leads to the following draft for the attack tree:
-![](https://www.plantuml.com/plantuml/png/PL5TQ-Cm47pNhrWSECuSTp_XY1_kIg7Ga7wyR-MDBIfBHhiYDQN_lP8SWfAysFinCyoEjYmO94vMpQZVSI3eH5950JO-e4k3JmM0Mdo0PZSkR3HQwBGcvWQGOHuNzNLct_Van1mII8ntiD4Bkg8GcJGoGVEaq-IGrBIVfkXEo5MBqowDQ_YZZ1JWfTi_myu7MN4HKmKRQnpzwRq8zJNblnbY8F1Hu0rZ7r2ei783aCoUtVxxcAqtafKckh994cUO_P42e4ER3cVu0M8cumR04jBgEGFNlkRlewjH8RfRp2j6Ax13vgCF_PecykLXjTqxZpPjnKye_iek9gLVC2AFHISNDVM11dBz9QVJEVdcOiHCqjmQ61Vu_HT-djwdLQUY3CjZjAhyoY3dtAhyBMqLKAkgfYpFkRGgbTKY1z6g_2rjlgTLstH3dEmt) 
-
 # Interfacing the target with the ChipWhisperer
 Let's use a ChipWhisperer nano to attack the vault. It will allow us to both send UART commands and measure a voltage (in this case the supply voltage after going through a shunt resistor) from [a handy Jupyter Notebook](https://github.com/hctel/5eoes50-project/blob/master/notebook/attack_impl.ipynb). 
 
@@ -343,6 +337,12 @@ Let's run a few attack attempts on the first letter:
 We can clearly see that between two runs, the score of each character completely changes. The implemented patch therefore prevents our attack to be further exploited.
 
 Moreover, the sample at which the leakage is analysed is always different (between 118 and 245 on these three runs). This further proofs that the countermeasure successfully prevents our attack to be run.
+
+# Final attack tree
+Our attack can be modelled with this attack tree:
+![](https://github.com/hctel/5eoes50-project/blob/master/screenshots/attacktree.png?raw=true)
+
+Note that the countermeasure in the "Exploitation" section is only proposed. Both the attack tree and this write-up doesn't cover how to bypass this countermeasure.
 
 # Vulnerability analysis
 ## CVSS Score
