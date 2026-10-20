@@ -101,6 +101,8 @@ Local echo was turned on to keep track of the attempts. We get nothing when tran
 
 We also noticed the integrated LED (digital pin 13) blinks between when we press enter and get the Access Denied feedback. 
 
+By intuition, we can first think of running a power analysis attack on the device. The next section will be able to confirm if it is doable.
+
 # Interfacing the target with the ChipWhisperer
 Let's use a ChipWhisperer nano to attack the vault. It will allow us to both send UART commands and measure a voltage (in this case the supply voltage after going through a shunt resistor) from [a handy Jupyter Notebook](https://github.com/hctel/5eoes50-project/blob/master/notebook/attack_impl.ipynb). 
 
