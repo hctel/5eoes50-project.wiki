@@ -115,7 +115,7 @@ Next we need to prepare a breadboard circuit to interface the target chip. The s
 ![](https://raw.githubusercontent.com/hctel/5eoes50-project/refs/heads/master/screenshots/arduino_ext_target.png)
 
 
-*Note that Probe A was connected by the schematic's author for their implementation. It won't be needed here.*
+*Note that Probe A was connected by the schematic's author for their implementation. It won't be needed here. The UART bus (green wires) present on the schematic isn't mandatory as well, but it can be used to reflash the microcontroller if needed.*
 
 This step is needed to allow us to measure only the current going into the Atmega's CPU and better filter it. If we left the target on the Arduino we would have measured some other currents as well (Embedded USB to TTL converter, integrated voltage regulators, ...) which could've possibly led to wrong measurements.
 
