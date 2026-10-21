@@ -363,4 +363,9 @@ Note that the countermeasure in the "Exploitation" section is only proposed. Nei
 # Vulnerability analysis
 Our attack on the device receives a [score of 2.4 (Low)](## "Result Vector: CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:L/SI:N/SA:N/MAV:P/MAC:L/MAT:N/MPR:N/MUI:N/MVC:L/MVI:N/MVA:N/MSC:L/MSI:N/MSA:N/AU:N/R:A/V:D/RE:L.") on the CVSS v4.0 Calculator. 
 
-That low score reflects the fact that the attack requires physical access to the device and has only a limited impact on the vulnerability. The hash and salt are also derived from a plaintext string stored on the device, which could not be retrieved.
+That low score reflects the fact that the attack requires physical access to the device and has only a limited impact on the Confidentiality: only the hash and salt were retrieved, the secret phrase wasn't. Regarding Integrity, the secret cannot be changed without extensive means as it's declared as a `const` in the source code (stored in ROM). Our attack doesn't impact the Availability aspect, as it wasn't its main focus. Moreover, the best attack on an embedded system to impact its availability remains using a hammer on it*.
+
+Regardig the vulnerability our attack focuses on, the best countermeasure would be to introduce some randomness in the password check (as [previously done](# Countermeasure) or by comparing hashes of the password) or to stop using an early-exit password check.
+
+*\*: Course slides: [ES5T-T1] Embedded Security/02/v2.0.1, p. 18*
+
