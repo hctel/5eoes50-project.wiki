@@ -114,7 +114,7 @@ We also have to disconnect the integrated target's Measure and Glitch pads from 
 ![](https://raw.githubusercontent.com/hctel/5eoes50-project/refs/heads/master/screenshots/cwnano.png)
 
 Next, we need to prepare a breadboard circuit to interface with the target chip. The setup schematic was inspired from the one below, taken from Chapter 9 (specifically p. 275) of Hardware Hacking Handbook (ISBN 978-1593278748):
-![](https://raw.githubusercontent.com/hctel/5eoes50-project/refs/heads/master/screenshots/Arduino_ext_target.png)
+![](https://github.com/hctel/5eoes50-project/blob/master/screenshots/arduino_ext_target.png?raw=true)
 
 
 *Note that Probe A was connected by the schematic's author for their implementation. It won't be needed here. The UART bus (green wires) present on the schematic isn't mandatory either, but it can be used to reflash the microcontroller if needed.*
